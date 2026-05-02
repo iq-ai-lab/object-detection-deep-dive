@@ -18,19 +18,19 @@ $$L = \lambda_{\text{coord}} L_{\text{box}} + L_{\text{obj}} + \lambda_{\text{no
 >
 > $$FL(p_t) = -\alpha_t (1 - p_t)^\gamma \log p_t$$
 >
-> *에서 $\gamma$ 가 왜 easy example 의 기여를 **exponentially 줄이고** hard example 은 유지하는지, 이것이 one-stage detection 의 **class imbalance** 를 어떻게 해결해 RetinaNet 을 two-stage 와 대등하게 만들었는지 증명할 수 있는 것은 다르다.*
+> *에서* $\gamma$ *가 왜 easy example 의 기여를* **exponentially 줄이고** *hard example 은 유지하는지, 이것이 one-stage detection 의* **class imbalance** *를 어떻게 해결해 RetinaNet 을 two-stage 와 대등하게 만들었는지 증명할 수 있는 것은 다르다.*
 >
-> *DETR 을 **"Transformer 기반 detection"** 으로 아는 것과, Carion et al. (2020) 의 Hungarian matching*
+> *DETR 을* **"Transformer 기반 detection"** *으로 아는 것과, Carion et al. (2020) 의 Hungarian matching*
 >
 > $$\hat\sigma = \arg\min_{\sigma \in \mathfrak{S}_N} \sum_{i=1}^N L_{\text{match}}\big(y_i, \hat y_{\sigma(i)}\big)$$
 >
-> *이 왜 bipartite matching 이고 Kuhn-Munkres $O(N^3)$ complexity 이지만 inference 시 NMS 를 **완전히 제거** 하는지, object query $N = 100$ 이 왜 보통 object 수보다 크게 설정되는지 유도할 수 있는 것은 다르다.*
+> *이 왜 bipartite matching 이고 Kuhn-Munkres* $O(N^3)$ *complexity 이지만 inference 시 NMS 를* **완전히 제거** *하는지, object query* $N = 100$ *이 왜 보통 object 수보다 크게 설정되는지 유도할 수 있는 것은 다르다.*
 >
 > *FCOS 의 centerness*
 >
 > $$\text{ctr} = \sqrt{\frac{\min(l, r)}{\max(l, r)} \cdot \frac{\min(t, b)}{\max(t, b)}}$$
 >
-> *가 왜 anchor 없이도 가장자리 픽셀의 **부정확한 box prediction** 을 억제할 수 있는지, RT-DETR (Zhao 2024) 의 **uncertainty-minimal query selection** 이 어떻게 DETR 을 real-time 으로 만들었는지 — 이런 "왜" 는 제대로 설명되지 않는다.*
+> *가 왜 anchor 없이도 가장자리 픽셀의* **부정확한 box prediction** *을 억제할 수 있는지, RT-DETR (Zhao 2024) 의* **uncertainty-minimal query selection** *이 어떻게 DETR 을 real-time 으로 만들었는지 — 이런 "왜" 는 제대로 설명되지 않는다.*
 
 <br/>
 
@@ -42,7 +42,7 @@ Girshick 2014 *R-CNN* · Girshick 2015 *Fast R-CNN* · Ren 2015 *Faster R-CNN / 
 
 **핵심 질문**
 
-> YOLO · Faster R-CNN · DETR · SAM 의 모든 modern detection 시스템이 왜 **"같은 set prediction 문제의 다른 formulation"** 이고, **anchor design · ROI pooling · grid responsibility · Focal Loss · Hungarian matching · centerness · object query · open-vocabulary**가 각각 어떤 이론적 동기에서 도출되었는가 — Girshick 2014 의 R-CNN 부터 Kirillov 2023 의 SAM 까지 한 줄씩 유도합니다.
+> YOLO · Faster R-CNN · DETR · SAM 의 모든 modern detection 시스템이 왜 **"같은 set prediction 문제의 다른 formulation"** 이고, **anchor design · ROI pooling · grid responsibility · Focal Loss · Hungarian matching · centerness · object query · open-vocabulary** 가 각각 어떤 이론적 동기에서 도출되었는가 — Girshick 2014 의 R-CNN 부터 Kirillov 2023 의 SAM 까지 한 줄씩 유도합니다.
 
 <br/>
 
