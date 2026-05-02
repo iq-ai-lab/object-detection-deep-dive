@@ -1,0 +1,324 @@
+# =============================================================================
+# Object Detection Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / PyTorch / Detection 프레임워크 cache ─────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.engine
+*.trt
+*.tflite
+*.msgpack
+
+# Framework caches (PyTorch, ultralytics, mmdetection, detectron2)
+.torch_cache/
+.ultralytics/
+.mmdet_cache/
+.detectron2_cache/
+
+# ── HuggingFace / Ultralytics / TorchVision cache ────────────────────────────
+# OWL-ViT · GroundingDINO · DETR · SAM 등 다운로드 캐시
+.cache/huggingface/
+hub/
+models--*/
+datasets_cache/
+transformers_cache/
+torch_hub/
+
+# Ultralytics 자동 다운로드 (yolov5su.pt · yolov8n.pt 등)
+yolov5*.pt
+yolov6*.pt
+yolov7*.pt
+yolov8*.pt
+yolov9*.pt
+yolov10*.pt
+yolo11*.pt
+yolov*.engine
+yolov*.onnx
+ultralytics_assets/
+
+# ── 사전 학습 가중치 / 체크포인트 ──────────────────────────────────────────────
+# YOLO · Faster R-CNN · DETR · DINO-DETR · RT-DETR · SAM · GroundingDINO
+pretrained/
+weights/
+checkpoints/
+*.ckpt
+*.safetensors
+*.bin
+
+# Custom-trained backbone / detector
+trained_models/
+finetuned/
+exports/
+
+# SAM checkpoints (sam_vit_h · sam_vit_l · sam_vit_b · MobileSAM)
+sam_vit_*.pth
+mobile_sam.pt
+
+# ── 데이터셋 / 학습 데이터 ──────────────────────────────────────────────────
+# COCO · Pascal VOC · LVIS · Open Images · KITTI · nuScenes 등
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
+
+# 표준 detection benchmark
+coco/
+coco2017/
+voc/
+voc2007/
+voc2012/
+lvis/
+open_images/
+objects365/
+crowdhuman/
+widerface/
+celeba/
+
+# 3D / autonomous driving
+kitti/
+nuscenes/
+waymo/
+once/
+
+# Annotation / cache 파일
+annotations/
+*.json
+!docs/**/*.json
+!configs/**/*.json
+*.coco
+*.txt.cache
+labels.cache
+
+# Image / video archive
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.h5
+*.hdf5
+*.lmdb
+*.tfrecord
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 시각화 · 학습 곡선 · plot (각 챕터)
+# Ch1: IoU/GIoU/DIoU/CIoU 비교 · PR curve · NMS vs Soft-NMS 시각화
+# Ch2: R-CNN → Fast → Faster R-CNN 진화 · RPN anchor sampling · FPN feature map
+# Ch3: YOLOv1~v8 grid prediction · k-means anchor · Focal Loss γ sweep · SSD default box
+# Ch4: FCOS centerness · CenterNet heatmap · CornerNet pair matching
+# Ch5: DETR attention · Hungarian bipartite graph · Deformable sampling offset · DINO denoising
+# Ch6: COCO mAP@[.5:.95] · LVIS long-tail · OWL-ViT zero-shot · GroundingDINO query
+# Ch7: ByteTrack/SORT · 3D BEV · Mask2Former · SAM prompt
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+*.webm
+*.webp
+
+# 생성된 detection 결과 / 시각화
+detections/
+predictions/
+visualizations/
+samples/
+sample_grids/
+bbox_overlays/
+mask_overlays/
+
+# 훈련 결과 / 로깅
+results/
+outputs/
+logs/
+runs/
+wandb/
+mlruns/
+tensorboard/
+tb_logs/
+lightning_logs/
+*.log
+*.csv
+*.tfevents.*
+
+# Inference video (tracking · MOT 시각화)
+videos/
+recordings/
+tracking_anim/
+*.mov
+*.avi
+
+# 재현 실험 산출물 (논문별)
+reproductions/girshick2014_rcnn/*.pkl
+reproductions/girshick2015_fast_rcnn/*.pt
+reproductions/ren2015_faster_rcnn/*.pt
+reproductions/lin2017_fpn/*.pt
+reproductions/he2017_mask_rcnn/*.pt
+reproductions/redmon2016_yolov1/*.pt
+reproductions/redmon2018_yolov3/*.pt
+reproductions/liu2016_ssd/*.pt
+reproductions/lin2017_focal_retina/*.pt
+reproductions/tian2019_fcos/*.pt
+reproductions/zhou2019_centernet/*.pt
+reproductions/carion2020_detr/*.pt
+reproductions/zhu2021_deformable_detr/*.pt
+reproductions/zhang2023_dino_detr/*.pt
+reproductions/zhao2024_rt_detr/*.pt
+reproductions/kirillov2023_sam/*.pt
+reproductions/liu2023_grounding_dino/*.pt
+reproductions/minderer2022_owl_vit/*.pt
+
+# ── Hyperparameter sweeps ────────────────────────────────────────────────────
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Text prompt / open-vocabulary 캐시 ───────────────────────────────────────
+# CLIP / BERT text embedding 사전 계산 (open-vocabulary detection)
+text_embeddings/
+clip_cache/
+bert_cache/
+prompt_cache/
+class_embeddings/
+
+# ── COCO / pycocotools 산출물 ────────────────────────────────────────────────
+coco_eval/
+*.bbox.json
+*.segm.json
+*.keypoints.json
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+openai_api_key*
+hf_token*
+wandb_api_key*
+anthropic_api_key*
+roboflow_api_key*
+
+# ── GPU / CUDA cache ─────────────────────────────────────────────────────────
+.nv_cache/
+.nvidia/
+*.cu.o
+.torch_extensions/
+
+# xformers / flash-attention / DCNv2 빌드 캐시
+.xformers_cache/
+.flash_attn_cache/
+.dcnv2_cache/
+
+# ── Compiled extensions / build artifacts ────────────────────────────────────
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
